@@ -17,6 +17,7 @@ from myutils import load_model, convert_ndarray_to_tensor, load_label, track_tim
 import torch
 import gc 
 import warnings
+from glob import glob
 
 from torch2trt import torch2trt
 from torch2trt import TRTModule
@@ -40,13 +41,14 @@ INV255 = 1 / 255.0
 
 # 샘플 이미지 만들기
 # dummy_img = torch.zeros((BATCH_SIZE, 3, 480, 640), dtype=torch.float32, device=device)
-img_paths = [r'/home/jetson/onnx2trt-env/datasets/images/train/p1069_0000_04_v1f2.jpg',
-             r'/home/jetson/onnx2trt-env/datasets/images/test/p1071_277_3.jpg',
-             r'/home/jetson/onnx2trt-env/datasets/images/train/p3707_0195_10_v1f1.jpg',
-             r'/home/jetson/onnx2trt-env/datasets/images/test/p3709_289_3.jpg']
+# img_paths = [r'/home/jetson/onnx2trt-env/datasets/images/train/p1069_0000_04_v1f2.jpg',
+#              r'/home/jetson/onnx2trt-env/datasets/images/test/p1071_277_3.jpg',
+#              r'/home/jetson/onnx2trt-env/datasets/images/train/p3707_0195_10_v1f1.jpg',
+#              r'/home/jetson/onnx2trt-env/datasets/images/test/p3709_289_3.jpg']
 # for i in range(BATCH_SIZE):
     # img = cv2.imread(img_paths[i % 4])
     # dummy_img[i] = convert_ndarray_to_tensor(img, bgr2rgb=True)
+img_paths = glob(r'/home/jetson/onnx2trt-env/datasets/images/*.jpg')
 
 """
 # print("\nLoading the ACNN model ...")
@@ -131,7 +133,9 @@ print(device, '/ FP16' if USE_FP16 else '/ FP32', 'w/GC' if USE_GC else 'w/oGC')
 print('\nForwarding model...')
 gc.collect()
 for i in range(N):
-    img = cv2.imread(img_paths[i % 4], cv2.IMREAD_COLOR)
+    # img = cv2.imread(img_paths[i % 4], cv2.IMREAD_COLOR)
+    img = cv2.imread(img_paths[i], cv2.IMREAD_COLOR)
+
     
     torch.cuda.synchronize()
     t0 = time.perf_counter()
