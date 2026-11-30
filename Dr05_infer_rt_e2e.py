@@ -54,7 +54,6 @@ INV255 = 1 / 255.0
 # for i in range(BATCH_SIZE):
     # img = cv2.imread(img_paths[i % 4])
     # dummy_img[i] = convert_ndarray_to_tensor(img, bgr2rgb=True)
-
 img_paths = glob(os.path.join(r'/home/jetson/onnx2trt-env/datasets/images', '*.jpg'))
 
 """
