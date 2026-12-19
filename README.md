@@ -4,7 +4,8 @@
 
 Hyun-Yong Kim (Chungbuk National University)
 
-➡️ [Read the preprint on Preprints.org](https://doi.org/10.20944/preprints202611.0026.v1) (DOI: 10.20944/preprints202611.0026.v1)
+📄 **Published in *Sensors* 2026, 26(24), 8001** — [Article](https://www.mdpi.com/1424-8220/26/24/8001) · [PDF](https://www.mdpi.com/1424-8220/26/24/8001/pdf) · DOI: [10.3390/s26248001](https://doi.org/10.3390/s26248001)  
+🗄️ Code & data archived on Zenodo (release v1.0): [10.5281/zenodo.25019994](https://doi.org/10.5281/zenodo.25019994)  
 ➡️ Base model: [Attention-based CNN (A-CNN)](https://github.com/kimhy365/AttentionCNN), IEEE TIM 2025
 
 ## 📚 Overview
@@ -62,6 +63,7 @@ End-to-end latency of the ACNN variants on the Jetson Nano (Table 6 in the paper
 
 **Highlights:**
 
+- Across the three ACNN variants, the hybrid deployment gave **average E2E speedups of 1.63× (FP32), a further 1.31× from FP16, and 2.09× overall**, with at most 0.17 percentage points of accuracy loss.
 - The fastest configuration is **hybrid FP16 ACNN-k3 at 17.78 ms (56.2 fps)**, a 2.23× speedup over its PyTorch FP32 counterpart (39.65 ms).
 - The deployed ACNN-dsc runs at 20.40 ms with hybrid FP32, a 1.88× speedup over its PyTorch FP32 counterpart (38.37 ms).
 - GPU-integrated preprocessing reduced preprocessing time from 5.125 ms (CPU-only, FP32) to 2.116 ms (GPU, FP16), a 2.42× speedup. It also reduced latency jitter.
@@ -104,10 +106,10 @@ The checkpoints are whole-model pickles; the scripts import the model classes fr
 | TensorRT conversion (Section 3.2) | `convert2trt_0301.py` | `engines/torch2trt/` |
 | Serialized engines for trtexec | `Dr08_Optim_infer.py` (first part), `Dr10_engine_layerInfo.py` | `engines/*.engine` |
 | Preprocessing, stepwise (Table 3) | `Dr01_prepCPU.py` (CPU-only FP32), `Dr02_prepGPU2CPU.py` (CPU-only FP16), `Dr02_prepGPU.py` (GPU-integrated), `Dr00_repeat.py` (repeated runs) | `logs/results/profile-prepro-*.txt`, `exp_*.txt` |
-| Preprocessing, E2E (Table 4, Figure 2) | `Dr02_prepGPU-1.py` | `logs/results/profile-prepro-*e2e*.txt` |
+| Preprocessing, E2E (Table 4, Figure 3) | `Dr02_prepGPU-1.py` | `logs/results/profile-prepro-*e2e*.txt` |
 | Stepwise forwarding (Table 5) | `Dr06_infer_pt(cpu)_profile.py` (PyTorch CPU), `Dr06_infer_pt_profile.py` (PyTorch GPU), `Dr04_infer_rt_profile.py` (hybrid) | `logs/results/profile-pt(cpu)*.txt`, `profile-pt.txt`, `profile-{base,bst,opt}-fp{16,32}.txt` |
-| E2E latency (Table 6, Figure 3) | `Dr07_infer_pt_e2e.py` (PyTorch), `Dr05_infer_rt_e2e.py` (hybrid) | `logs/results/profile-pt-e2e.txt`, `profile-trt-e2e.txt` |
-| Classification accuracy (Section 4.2.2) | `Dr07_infer_pt_acc.py` (PyTorch), `phd8_trt_acc.py` (hybrid) | `logs/accuracy/` |
+| E2E latency (Table 6, Figure 4) | `Dr07_infer_pt_e2e.py` (PyTorch), `Dr05_infer_rt_e2e.py` (hybrid) | `logs/results/profile-pt-e2e.txt`, `profile-trt-e2e.txt` |
+| Classification accuracy (Appendix A, Tables A1 and A2) | `Dr07_infer_pt_acc.py` (PyTorch), `phd8_trt_acc.py` (hybrid) | `logs/accuracy/` |
 | Engine timing and layer profile (Tables 7, 8) | trtexec, see below | `logs/trtexec/` |
 | Per-layer datatypes of the FP16 LN-dsc engine (Section 5.1) | trtexec / torch2trt verbose build | `logs/build_verbose/` |
 | cv2.cvtColor() thread test | `thread_test.py`, `run_thread_test.sh` | – |
@@ -130,13 +132,18 @@ The checkpoints are whole-model pickles; the scripts import the model classes fr
 
 ```bibtex
 @article{kim2026hybrid,
-title = {Hybrid TensorRT--PyTorch Inference Acceleration for Attention-Based CNNs with Dynamic ROI Sampling: A Case Study on Jetson Nano},
-author = {Kim, Hyun-Yong},
-journal = {Preprints},
-year = {2026},
-doi = {10.20944/preprints202611.0026.v1}
+  title   = {Hybrid TensorRT--PyTorch Inference Acceleration for Attention-Based CNNs with Dynamic ROI Sampling: A Case Study on Jetson Nano},
+  author  = {Kim, Hyun-Yong},
+  journal = {Sensors},
+  volume  = {26},
+  number  = {24},
+  pages   = {8001},
+  year    = {2026},
+  doi     = {10.3390/s26248001}
 }
 ```
+
+Preprint version: [Preprints.org, DOI: 10.20944/preprints202611.0026.v1](https://doi.org/10.20944/preprints202611.0026.v1)
 
 Base model:
 
